@@ -3,14 +3,14 @@
 name: Drishti Tools
 summary: >-
   Shared, domain-free Java utilities for the Drishti family: settings and placeholders, TLS and the outbound proxy, single flight,
-  the load guard, the one .xlsx writer, and test fixtures. Written once, fixed in one place, used by Drishti and Drishti Lake.
+  the load guard, the one .xlsx writer, and test fixtures. Written once, fixed in one place, used by Drishti, Rachana, Lake, Engine and Risk.
 status: built and tested on its own; consumers build against a released tag installed in ~/.m2
 coordinates: {groupId: com.ash.tools, package: com.ash.tools.<module>, bom: com.ash.tools:tools-bom}
 java: 21
 modules: [tools-settings, tools-net, tools-concurrent, tools-time, tools-xlsx, tools-codec, tools-csv, tools-files, tools-testkit, tools-guards]
 depends-on: [the JDK only; tools-net uses tools-settings; tests use JUnit, AssertJ and Apache POI]
 commands: {build: "cd java && ./mvnw clean verify"}
-consumers: [Drishti Lake, Drishti]
+consumers: [Drishti Rachana, Drishti Lake, Drishti Engine, Drishti Risk, Drishti]
 docs: [docs/BUILD_AND_IDE.md, docs/guides/, docs/ORIGINS.md]
 licence: proprietary (LICENSE)
 ---
@@ -73,7 +73,7 @@ its own code last and then with an oracle test.
 
 ## Install and build
 
-The family installs in this order: **Rachana (tag) -> Drishti Tools (tag) -> Drishti Lake (tag) -> Drishti**. A consumer builds against a
+The family installs in this order: **Drishti Tools (tag) -> Rachana (tag) -> Drishti Lake (tag) -> Drishti Engine (tag) -> Drishti**. A consumer builds against a
 released tag, installed into `~/.m2/repository/com/ash/tools/` (Windows `C:\Users\<user>\.m2\repository\com\ash\tools\`), never against a branch.
 
 ```text
