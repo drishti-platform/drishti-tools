@@ -26,6 +26,8 @@
   <properties>
     <automatic.module.name>com.ash.drishtiplatform.tools.concurrent</automatic.module.name>
   </properties>
-  <description>One load per key at a time (single flight). JDK only.</description>
-
+  <description>One load per key at a time (single flight), and the retry policy, tracker and board (backoff, give-up, log-and-recover). JDK plus the slf4j API.</description>
+  <dependencies>
+    <dependency><groupId>org.slf4j</groupId><artifactId>slf4j-api</artifactId><version>2.0.17</version></dependency>
+  </dependencies>
 </project>
