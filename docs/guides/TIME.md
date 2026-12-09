@@ -1,7 +1,7 @@
 <!-- Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>. All rights reserved. Drishti Tools. Proprietary: see LICENSE. -->
 # tools-time: LoadGuard
 
-Package `com.ash.tools.time`; JDK only. One class: what every loader checks before it writes or drops a business day, so that one
+Package `com.ash.drishtiplatform.tools.time`; JDK only. One class: what every loader checks before it writes or drops a business day, so that one
 mis-dated row cannot wipe a store's history.
 
 | Rule | Behaviour |
@@ -22,7 +22,7 @@ The constructor `new LoadGuard(zone, clock, asOf, futureDays, maxDropShare, forc
 ## Tutorial: a Friday load
 
 ```java
-import com.ash.tools.time.LoadGuard;
+import com.ash.drishtiplatform.tools.time.LoadGuard;
 import java.time.*;
 
 public class Ex {

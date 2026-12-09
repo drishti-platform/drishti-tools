@@ -1,7 +1,7 @@
 <!-- Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>. All rights reserved. Drishti Tools. Proprietary: see LICENSE. -->
 # tools-net: TLS and the outbound proxy
 
-Package `com.ash.tools.net`; depends on `tools-settings`. One mechanism for every HTTP client of a program, so every connector offers
+Package `com.ash.drishtiplatform.tools.net`; depends on `tools-settings`. One mechanism for every HTTP client of a program, so every connector offers
 the same trust, identity and proxy keys and fails with the same clear message.
 
 | Class | Job |
@@ -44,8 +44,8 @@ negotiated with the target), `proxy.username` + `proxy.password` (Basic; the pas
 ## Tutorial 1: the proxy
 
 ```java
-import com.ash.tools.net.*;
-import com.ash.tools.testkit.FakeProxy;      // from tools-testkit
+import com.ash.drishtiplatform.tools.net.*;
+import com.ash.drishtiplatform.tools.testkit.FakeProxy;      // from tools-testkit
 import java.util.Map;
 
 public class ProxyEx {
@@ -69,8 +69,8 @@ public class ProxyEx {
 presents a certificate, one that only trusts, and one that trusts the wrong authority.
 
 ```java
-import com.ash.tools.net.*;
-import com.ash.tools.testkit.TlsFixture;
+import com.ash.drishtiplatform.tools.net.*;
+import com.ash.drishtiplatform.tools.testkit.TlsFixture;
 import com.sun.net.httpserver.*;
 import java.net.*;
 import java.net.http.*;

@@ -35,7 +35,7 @@ git checkout vX.Y.Z                       # the release tag
 cd java && ./mvnw clean install -DskipTests
 ```
 
-The jars land in `~/.m2/repository/com/ash/tools/` (Windows `C:\Users\<user>\.m2\repository\com\ash\tools\`). Until a tag is installed, a
+The jars land in `~/.m2/repository/com/ash/drishtiplatform/tools/` (Windows `C:\Users\<user>\.m2\repository\com\ash\tools\`). Until a tag is installed, a
 consumer can build against a working tree with a scratch repository:
 
 ```text

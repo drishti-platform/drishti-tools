@@ -17,12 +17,12 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
   <parent>
-    <groupId>com.ash.tools</groupId>
+    <groupId>com.ash.drishtiplatform.tools</groupId>
     <artifactId>tools-bom</artifactId>
     <version>1.1.0</version>
     <relativePath>tools-bom/pom.xml</relativePath>
   </parent>
-  <groupId>com.ash.tools</groupId>
+  <groupId>com.ash.drishtiplatform.tools</groupId>
   <artifactId>tools-parent</artifactId>
   <version>1.1.0</version>
   <packaging>pom</packaging>
@@ -124,9 +124,9 @@
                 <bannedDependencies>
                   <!-- no product, no framework: the modules are plain Java libraries -->
                   <excludes>
-                    <exclude>com.ash.drishti*:*</exclude>
-                    <exclude>com.ash.lake*:*</exclude>
-                    <exclude>com.ash.rachana*:*</exclude>
+                    <exclude>com.ash.drishtiplatform.framework*:*</exclude>
+                    <exclude>com.ash.drishtiplatform.lake*:*</exclude>
+                    <exclude>com.ash.drishtiplatform.rachana*:*</exclude>
                     <exclude>org.springframework*:*</exclude>
                   </excludes>
                 </bannedDependencies>

@@ -5,7 +5,7 @@ summary: >-
   Shared, domain-free Java utilities for the Drishti family: settings and placeholders, TLS and the outbound proxy, single flight,
   the load guard, the one .xlsx writer, and test fixtures. Written once, fixed in one place, used by Drishti, Rachana, Lake, Engine and Risk.
 status: built and tested on its own; consumers build against a released tag installed in ~/.m2
-coordinates: {groupId: com.ash.tools, package: com.ash.tools.<module>, bom: com.ash.tools:tools-bom}
+coordinates: {groupId: com.ash.drishtiplatform.tools, package: com.ash.drishtiplatform.tools.<module>, bom: com.ash.drishtiplatform.tools:tools-bom}
 java: 21
 modules: [tools-settings, tools-net, tools-concurrent, tools-time, tools-xlsx, tools-codec, tools-csv, tools-files, tools-testkit, tools-guards]
 depends-on: [the JDK only; tools-net uses tools-settings; tests use JUnit, AssertJ and Apache POI]
@@ -33,15 +33,15 @@ Author: Ashutosh Sinha. Proprietary. All rights reserved (see [LICENSE](LICENSE)
 
 | Module | Package | What it does | Depends on |
 |---|---|---|---|
-| `tools-settings` | `com.ash.tools.settings` | `Placeholders` (`${key}`, `${key:default}`), `SettingsFile` (the ini files named by a system property the program chooses), `SettingSpec`, `Secrets` (`${ENV}` and `-file` twins), `PathAnchors` (absolute, `${root}/rest`, never the working folder), `SettingException` | JDK |
-| `tools-net` | `com.ash.tools.net` | TLS for the JDK's HTTP client (PEM, PKCS12, JKS, the JVM's authorities; mutual TLS; expiry warnings): `TlsSettings`, `TlsContexts`, `TlsMaterial`, `TlsHttp`; the outbound proxy: `ProxySettings`, `NoProxy`, `SiteProxy` | JDK, `tools-settings` |
-| `tools-concurrent` | `com.ash.tools.concurrent` | `SingleFlight`: one load per key at a time | JDK |
-| `tools-time` | `com.ash.tools.time` | `LoadGuard`: no business date in the future, retention from the load's newest date, no mass drop by accident | JDK |
-| `tools-xlsx` | `com.ash.tools.xlsx` | the one .xlsx writer: `Workbook`, `Sheet` (streaming, constant memory), `Styles`, `PrintSetup`, `ChartSpec` (native charts), `Formulas` (the function set Excel, LibreOffice and Google Sheets share), `WorkbookTemplate` (fill a finished workbook), `Cells` | JDK (Apache POI is its test oracle only) |
-| `tools-codec` | `com.ash.tools.codec` | `Hashes` (digests as lower-case hex, text as UTF-8, files as streams, no checked exception), `CanonicalJson` (plain data as JSON text with every map in key order: the same bytes as Jackson's `ORDER_MAP_ENTRIES_BY_KEYS`) | JDK (Jackson is its test oracle only) |
-| `tools-csv` | `com.ash.tools.csv` | RFC 4180: `CsvReader` (streaming; quotes, doubled quotes, line breaks in quotes, a byte-order mark dropped), `CsvWriter` (quotes only where needed, CRLF, optional byte-order mark and formula guard) | JDK (Apache Commons CSV is its test oracle only) |
-| `tools-files` | `com.ash.tools.files` | `TempFolder`: one owner's temporary folder under a base it names, marked, removed on a clean stop; stale folders listed, never removed | JDK |
-| `tools-testkit` | `com.ash.tools.testkit` | `FakeProxy` (a local forward proxy), `TlsFixture` and `TestPki` (a throw-away PKI) | JDK |
+| `tools-settings` | `com.ash.drishtiplatform.tools.settings` | `Placeholders` (`${key}`, `${key:default}`), `SettingsFile` (the ini files named by a system property the program chooses), `SettingSpec`, `Secrets` (`${ENV}` and `-file` twins), `PathAnchors` (absolute, `${root}/rest`, never the working folder), `SettingException` | JDK |
+| `tools-net` | `com.ash.drishtiplatform.tools.net` | TLS for the JDK's HTTP client (PEM, PKCS12, JKS, the JVM's authorities; mutual TLS; expiry warnings): `TlsSettings`, `TlsContexts`, `TlsMaterial`, `TlsHttp`; the outbound proxy: `ProxySettings`, `NoProxy`, `SiteProxy` | JDK, `tools-settings` |
+| `tools-concurrent` | `com.ash.drishtiplatform.tools.concurrent` | `SingleFlight`: one load per key at a time | JDK |
+| `tools-time` | `com.ash.drishtiplatform.tools.time` | `LoadGuard`: no business date in the future, retention from the load's newest date, no mass drop by accident | JDK |
+| `tools-xlsx` | `com.ash.drishtiplatform.tools.xlsx` | the one .xlsx writer: `Workbook`, `Sheet` (streaming, constant memory), `Styles`, `PrintSetup`, `ChartSpec` (native charts), `Formulas` (the function set Excel, LibreOffice and Google Sheets share), `WorkbookTemplate` (fill a finished workbook), `Cells` | JDK (Apache POI is its test oracle only) |
+| `tools-codec` | `com.ash.drishtiplatform.tools.codec` | `Hashes` (digests as lower-case hex, text as UTF-8, files as streams, no checked exception), `CanonicalJson` (plain data as JSON text with every map in key order: the same bytes as Jackson's `ORDER_MAP_ENTRIES_BY_KEYS`) | JDK (Jackson is its test oracle only) |
+| `tools-csv` | `com.ash.drishtiplatform.tools.csv` | RFC 4180: `CsvReader` (streaming; quotes, doubled quotes, line breaks in quotes, a byte-order mark dropped), `CsvWriter` (quotes only where needed, CRLF, optional byte-order mark and formula guard) | JDK (Apache Commons CSV is its test oracle only) |
+| `tools-files` | `com.ash.drishtiplatform.tools.files` | `TempFolder`: one owner's temporary folder under a base it names, marked, removed on a clean stop; stale folders listed, never removed | JDK |
+| `tools-testkit` | `com.ash.drishtiplatform.tools.testkit` | `FakeProxy` (a local forward proxy), `TlsFixture` and `TestPki` (a throw-away PKI) | JDK |
 | `tools-bom` | | one version for every module | |
 | `tools-guards` | | the repository's rules, as tests (below); not published | |
 
@@ -49,7 +49,7 @@ A consumer imports the BOM and names modules without versions:
 
 ```xml
 <dependencyManagement><dependencies>
-  <dependency><groupId>com.ash.tools</groupId><artifactId>tools-bom</artifactId><version>${drishti.tools.version}</version>
+  <dependency><groupId>com.ash.drishtiplatform.tools</groupId><artifactId>tools-bom</artifactId><version>${drishti.tools.version}</version>
     <type>pom</type><scope>import</scope></dependency>
 </dependencies></dependencyManagement>
 ```
@@ -62,7 +62,7 @@ Each module has a guide with a tutorial that was run: see Documents below.
 |---|---|
 | `ApiSurfaceTest` | `java/<module>/api-surface.txt` is each module's public API; it only grows (a removal needs a major version), and an addition updates the file in the same commit (`-Dtools.api.surface.write=true`) |
 | `DomainWordsTest` | no main source holds a word of `domain-words.txt` (identifiers split at their humps); the list only grows |
-| `NoProductNameTest` | no main source names a product (Drishti, Rachana, `com.ash.lake`, `DRISHTI_`, `LAKE_`) |
+| `NoProductNameTest` | no main source names a product (Drishti, Rachana, `com.ash.drishtiplatform.lake`, `DRISHTI_`, `LAKE_`) |
 | `DependenciesTest` | each module's compile and runtime dependencies are its line in `dependencies.txt` (JDK-only modules: none) |
 | `ModuleRulesTest` | one package per module; one module uses another only along a declared edge; no `internal` package across modules; no cycle |
 | `LicenceHeaderAndLineCapTest` | the copyright header on every source; 2,500 lines at most (one constant) |
@@ -74,7 +74,7 @@ its own code last and then with an oracle test.
 ## Install and build
 
 The family installs in this order: **Drishti Tools (tag) -> Rachana (tag) -> Drishti Lake (tag) -> Drishti Engine (tag) -> Drishti**. A consumer builds against a
-released tag, installed into `~/.m2/repository/com/ash/tools/` (Windows `C:\Users\<user>\.m2\repository\com\ash\tools\`), never against a branch.
+released tag, installed into `~/.m2/repository/com/ash/drishtiplatform/tools/` (Windows `C:\Users\<user>\.m2\repository\com\ash\tools\`), never against a branch.
 
 ```text
 cd java && ./mvnw clean verify                          # JDK 21 or later; every module, test and guard; about half a minute

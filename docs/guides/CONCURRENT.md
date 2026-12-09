@@ -1,7 +1,7 @@
 <!-- Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>. All rights reserved. Drishti Tools. Proprietary: see LICENSE. -->
 # tools-concurrent: SingleFlight
 
-Package `com.ash.tools.concurrent`; JDK only. One class.
+Package `com.ash.drishtiplatform.tools.concurrent`; JDK only. One class.
 
 `SingleFlight<K>` loads a missing value **once at a time per key** for a loader that blocks (a file read, a network call, a query).
 `ConcurrentHashMap.computeIfAbsent` and Caffeine's `get(key, loader)` run the loader inside a `synchronized` bin, and on Java 21 a
@@ -18,7 +18,7 @@ value goes to `store`.
 ## Tutorial: eight callers, one load
 
 ```java
-import com.ash.tools.concurrent.SingleFlight;
+import com.ash.drishtiplatform.tools.concurrent.SingleFlight;
 import java.util.*;
 import java.util.concurrent.*;
 import java.util.concurrent.atomic.AtomicInteger;

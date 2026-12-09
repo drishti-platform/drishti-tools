@@ -1,7 +1,7 @@
 <!-- Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>. All rights reserved. Drishti Tools. Proprietary: see LICENSE. -->
 # tools-files: TempFolder
 
-Package `com.ash.tools.files`; JDK only. One class.
+Package `com.ash.drishtiplatform.tools.files`; JDK only. One class.
 
 `TempFolder` is one owner's temporary folder: `<base>/<prefix><pid>` (or `<prefix><pid>-<n>` when one process holds several), made the first
 time something asks for it, marked with a small text file so a person (or `staleFolders()`) can tell it is yours, and removed when the JVM
@@ -22,7 +22,7 @@ lead a delete to files that are not yours).
 ## Tutorial
 
 ```java
-import com.ash.tools.files.TempFolder;
+import com.ash.drishtiplatform.tools.files.TempFolder;
 import java.nio.file.*;
 
 public class FilesEx {

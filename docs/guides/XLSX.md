@@ -1,7 +1,7 @@
 <!-- Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>. All rights reserved. Drishti Tools. Proprietary: see LICENSE. -->
 # tools-xlsx: the one .xlsx writer
 
-Package `com.ash.tools.xlsx`; JDK only (Apache POI is the test oracle, never a dependency). An Excel workbook (ECMA-376 SpreadsheetML)
+Package `com.ash.drishtiplatform.tools.xlsx`; JDK only (Apache POI is the test oracle, never a dependency). An Excel workbook (ECMA-376 SpreadsheetML)
 written with the JDK's zip, straight into your stream, sheet after sheet and row after row, so a workbook of a million cells is never
 held whole (a test writes one under a 64 MB heap). The same input gives the same bytes.
 
@@ -22,7 +22,7 @@ never recalculates (a viewer, a parser) shows numbers; `Workbook.recalculateOnOp
 ## Tutorial: a priced sheet with a total and a chart
 
 ```java
-import com.ash.tools.xlsx.*;
+import com.ash.drishtiplatform.tools.xlsx.*;
 import java.io.OutputStream;
 import java.nio.file.*;
 import java.time.LocalDate;
