@@ -5,6 +5,8 @@ Entries are written per release; unreleased work is listed first.
 
 ## Unreleased
 
+- tools-files: `FileReplace.atomically(tmp, file)` (atomic replace, retried for five seconds on Windows when the old file is held open), moved from the Drishti framework so the engines and the framework share one copy; tools-concurrent: the retry classes (W1). Needs a release bump at i10.
+
 ## 1.1.0 (2026-11-21)
 
 - Automatic-Module-Name on every module (com.ash.drishtiplatform.tools.<module>)
