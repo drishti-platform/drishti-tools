@@ -1,17 +1,9 @@
 /*
- * Project Drishti · Any data. Any domain. One grammar.
+ * Tools · shared, domain-free Java utilities.
  *
  * Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
  * All rights reserved.
  *
- * PROPRIETARY AND CONFIDENTIAL.
- *
- * This file is the confidential and proprietary property of Ashutosh Sinha.
- * Unauthorised copying, use, modification, distribution or disclosure of this
- * file, via any medium, is strictly prohibited except with the express prior
- * written permission of the copyright holder.
- *
- * See the LICENSE file in the root of this repository for the full terms.
  */
 package com.ash.drishtiplatform.tools.files;
 
@@ -27,7 +19,7 @@ import java.nio.file.StandardCopyOption;
  * ({@code ATOMIC_MOVE}, {@code REPLACE_EXISTING}). On Windows the replace is refused while anything holds the old file open (a reader in
  * this process, a virus scanner, the search indexer): {@link AccessDeniedException} or a sharing violation. Such holders let go within
  * moments, so the move is tried again for up to five seconds before the last refusal is thrown. On Linux and macOS the first try
- * succeeds and nothing is waited for. (This is the one implementation; the Drishti framework's own {@code FileReplace} checks its write
+ * succeeds and nothing is waited for. (This is the one implementation; a host's own {@code FileReplace} may check its write
  * policy and calls this.)
  */
 public final class FileReplace {

@@ -84,15 +84,15 @@ class RetryTest {
     void settingsReadWithAreaOverride() {
         Map<String, String> env = Map.of("drishti.retry.initial", "2s", "drishti.retry.max", "1m", "drishti.retry.mcp.initial", "500ms",
                 "drishti.retry.ai.enabled", "false", "drishti.retry.factor", "3");
-        RetryPolicy packs = RetryPolicy.of(env::get, "packs");
+        RetryPolicy packs = RetryPolicy.of("drishti.retry", env::get, "packs");
         assertThat(packs.initial()).isEqualTo(Duration.ofSeconds(2));
         assertThat(packs.factor()).isEqualTo(3.0);
         assertThat(packs.max()).isEqualTo(Duration.ofMinutes(1));
-        assertThat(RetryPolicy.of(env::get, "mcp").initial()).isEqualTo(Duration.ofMillis(500));
-        assertThat(RetryPolicy.of(env::get, "ai").enabled()).isFalse();
-        assertThat(RetryPolicy.of(k -> null, "connectors")).isEqualTo(RetryPolicy.defaults());
+        assertThat(RetryPolicy.of("drishti.retry", env::get, "mcp").initial()).isEqualTo(Duration.ofMillis(500));
+        assertThat(RetryPolicy.of("drishti.retry", env::get, "ai").enabled()).isFalse();
+        assertThat(RetryPolicy.of("drishti.retry", k -> null, "connectors")).isEqualTo(RetryPolicy.defaults());
         Map<String, String> bad = Map.of("drishti.retry.max", "1s");
-        assertThatThrownBy(() -> RetryPolicy.of(bad::get, null)).hasMessageContaining("max");
+        assertThatThrownBy(() -> RetryPolicy.of("drishti.retry", bad::get, null)).hasMessageContaining("max");
     }
 
     @Test

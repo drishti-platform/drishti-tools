@@ -1,17 +1,9 @@
 /*
- * Project Drishti · Any data. Any domain. One grammar.
+ * Tools · shared, domain-free Java utilities.
  *
  * Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
  * All rights reserved.
  *
- * PROPRIETARY AND CONFIDENTIAL.
- *
- * This file is the confidential and proprietary property of Ashutosh Sinha.
- * Unauthorised copying, use, modification, distribution or disclosure of this
- * file, via any medium, is strictly prohibited except with the express prior
- * written permission of the copyright holder.
- *
- * See the LICENSE file in the root of this repository for the full terms.
  */
 package com.ash.drishtiplatform.tools.concurrent;
 
@@ -21,8 +13,8 @@ import java.util.function.Function;
 
 /**
  * How long to wait before trying again after a failure: exponential backoff with jitter, the one policy every part of
- * Drishti that retries shares. Settings are {@code drishti.retry.*} with a per-area override
- * ({@code drishti.retry.<area>.*}, areas: packs, connectors, ai, mcp):
+ * a host that retries shares. Settings are the host's keys under a prefix it passes ({@code <prefix>.*}) with a per-area override
+ * ({@code <prefix>.<area>.*}; the areas are the host's own):
  * <pre>
  *   enabled          true     retrying at all
  *   initial          5s       wait before the first retry
@@ -38,19 +30,19 @@ public record RetryPolicy(boolean enabled, Duration initial, double factor, Dura
 
     public RetryPolicy {
         if (initial == null || initial.isNegative() || initial.isZero()) {
-            throw new IllegalArgumentException("drishti.retry.initial must be a positive duration");
+            throw new IllegalArgumentException("retry: initial must be a positive duration");
         }
         if (max == null || max.compareTo(initial) < 0) {
-            throw new IllegalArgumentException("drishti.retry.max must not be shorter than drishti.retry.initial");
+            throw new IllegalArgumentException("retry: max must not be shorter than initial");
         }
         if (factor < 1.0) {
-            throw new IllegalArgumentException("drishti.retry.factor must be at least 1");
+            throw new IllegalArgumentException("retry: factor must be at least 1");
         }
         if (jitter < 0 || jitter > 1) {
-            throw new IllegalArgumentException("drishti.retry.jitter must be between 0 and 1");
+            throw new IllegalArgumentException("retry: jitter must be between 0 and 1");
         }
         if (permanentAfter < 1) {
-            throw new IllegalArgumentException("drishti.retry.permanent-after must be at least 1");
+            throw new IllegalArgumentException("retry: permanent-after must be at least 1");
         }
     }
 
@@ -59,42 +51,42 @@ public record RetryPolicy(boolean enabled, Duration initial, double factor, Dura
         return new RetryPolicy(true, Duration.ofSeconds(5), 2.0, Duration.ofMinutes(5), 0.2, 3);
     }
 
-    /** Reads {@code drishti.retry.*} and then {@code drishti.retry.<area>.*} (the area wins) through {@code lookup}. */
-    public static RetryPolicy of(Function<String, String> lookup, String area) {
+    /** Reads {@code <prefix>.*} and then {@code <prefix>.<area>.*} (the area wins) through {@code lookup}; the host names the prefix. */
+    public static RetryPolicy of(String prefix, Function<String, String> lookup, String area) {
         RetryPolicy d = defaults();
         return new RetryPolicy(
-                bool(lookup, area, "enabled", d.enabled),
-                duration(lookup, area, "initial", d.initial),
-                number(lookup, area, "factor", d.factor),
-                duration(lookup, area, "max", d.max),
-                number(lookup, area, "jitter", d.jitter),
-                (int) number(lookup, area, "permanent-after", d.permanentAfter));
+                bool(prefix, lookup, area, "enabled", d.enabled),
+                duration(prefix, lookup, area, "initial", d.initial),
+                number(prefix, lookup, area, "factor", d.factor),
+                duration(prefix, lookup, area, "max", d.max),
+                number(prefix, lookup, area, "jitter", d.jitter),
+                (int) number(prefix, lookup, area, "permanent-after", d.permanentAfter));
     }
 
-    private static String value(Function<String, String> lookup, String area, String key) {
-        String v = area == null ? null : lookup.apply("drishti.retry." + area + "." + key);
+    private static String value(String prefix, Function<String, String> lookup, String area, String key) {
+        String v = area == null ? null : lookup.apply(prefix + "." + area + "." + key);
         if (v == null || v.isBlank()) {
-            v = lookup.apply("drishti.retry." + key);
+            v = lookup.apply(prefix + "." + key);
         }
         return v == null || v.isBlank() ? null : v.strip();
     }
 
-    private static boolean bool(Function<String, String> l, String area, String key, boolean dflt) {
-        String v = value(l, area, key);
+    private static boolean bool(String prefix, Function<String, String> l, String area, String key, boolean dflt) {
+        String v = value(prefix, l, area, key);
         return v == null ? dflt : Boolean.parseBoolean(v);
     }
 
-    private static double number(Function<String, String> l, String area, String key, double dflt) {
-        String v = value(l, area, key);
+    private static double number(String prefix, Function<String, String> l, String area, String key, double dflt) {
+        String v = value(prefix, l, area, key);
         try {
             return v == null ? dflt : Double.parseDouble(v);
         } catch (NumberFormatException e) {
-            throw new IllegalArgumentException("drishti.retry." + key + " is not a number: " + v);
+            throw new IllegalArgumentException(prefix + "." + key + " is not a number: " + v);
         }
     }
 
-    private static Duration duration(Function<String, String> l, String area, String key, Duration dflt) {
-        String v = value(l, area, key);
+    private static Duration duration(String prefix, Function<String, String> l, String area, String key, Duration dflt) {
+        String v = value(prefix, l, area, key);
         return v == null ? dflt : parse(v);
     }
 
