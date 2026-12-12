@@ -3,14 +3,14 @@
 name: Drishti Tools
 summary: >-
   Shared, domain-free Java utilities for the Drishti family: settings and placeholders, TLS and the outbound proxy, single flight,
-  the load guard, the one .xlsx writer, and test fixtures. Written once, fixed in one place, used by Drishti, Rachana, Lake, Engine and Risk.
+  the load guard, the one .xlsx writer, and test fixtures. Written once, fixed in one place, used by Drishti, Rachana, Lake, the engines and Risk.
 status: built and tested on its own; consumers build against a released tag installed in ~/.m2
 coordinates: {groupId: com.ash.drishtiplatform.tools, package: com.ash.drishtiplatform.tools.<module>, bom: com.ash.drishtiplatform.tools:tools-bom}
 java: 21
 modules: [tools-settings, tools-net, tools-concurrent, tools-time, tools-xlsx, tools-codec, tools-csv, tools-files, tools-testkit, tools-guards]
 depends-on: [the JDK only; tools-net uses tools-settings; tests use JUnit, AssertJ and Apache POI]
 commands: {build: "cd java && ./mvnw clean verify"}
-consumers: [Drishti Rachana, Drishti Lake, Drishti Engine, Drishti Risk, Drishti]
+consumers: [Drishti Rachana, Drishti Lake, Drishti API, Drishti AI, Drishti Risk, Drishti]
 docs: [docs/BUILD_AND_IDE.md, docs/guides/, docs/ORIGINS.md]
 licence: proprietary (LICENSE)
 ---
@@ -66,15 +66,16 @@ Each module has a guide with a tutorial that was run: see Documents below.
 | `DependenciesTest` | each module's compile and runtime dependencies are its line in `dependencies.txt` (JDK-only modules: none) |
 | `ModuleRulesTest` | one package per module; one module uses another only along a declared edge; no `internal` package across modules; no cycle |
 | `LicenceHeaderAndLineCapTest` | the copyright header on every source; 2,500 lines at most (one constant) |
-| `ExemptionsOnlyShrinkTest` | the guards' exemptions (none at 1.0.0) only shrink |
+| `AutomaticModuleNameTest` | every module's jar carries its fixed automatic module name |
+| `ExemptionsOnlyShrinkTest` | the guards' exemptions (none today) only shrink |
 
 A new module needs two consumers or the owner's word, is domain-free, and takes the standard library first, a thin wrapper second,
 its own code last and then with an oracle test.
 
 ## Install and build
 
-The family installs in this order: **Drishti Tools (tag) -> Rachana (tag) -> Drishti Lake (tag) -> Drishti Engine (tag) -> Drishti**. A consumer builds against a
-released tag, installed into `~/.m2/repository/com/ash/drishtiplatform/tools/` (Windows `C:\Users\<user>\.m2\repository\com\ash\tools\`), never against a branch.
+The family installs in this order: **Drishti Tools (tag) -> Rachana (tag) -> Drishti Lake (tag) -> Drishti API (tag) -> Drishti**; the exact tags that go together are in the index repository's `COMPATIBILITY.md`. A consumer builds against a
+released tag, installed into `~/.m2/repository/com/ash/drishtiplatform/tools/` (Windows `C:\Users\<user>\.m2\repository\com\ash\drishtiplatform\tools\`), never against a branch.
 
 ```text
 cd java && ./mvnw clean verify                          # JDK 21 or later; every module, test and guard; about half a minute
@@ -102,4 +103,4 @@ there is no program to run. Steps, the Windows `PKIX` fix and the scratch-reposi
 | [docs/guides/FILES.md](docs/guides/FILES.md) | `tools-files`: `TempFolder` |
 | [docs/guides/TESTKIT.md](docs/guides/TESTKIT.md) | `tools-testkit`: `FakeProxy`, `TestPki`, `TlsFixture` |
 | [docs/ORIGINS.md](docs/ORIGINS.md) | design and origin: where each class came from, every difference between the copies and how it was resolved |
-| [CHANGELOG.md](CHANGELOG.md) | what changed when |
+| [CHANGELOG.md](CHANGELOG.md) | release notes |
