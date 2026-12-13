@@ -3,7 +3,7 @@
 name: Drishti Tools
 summary: >-
   Shared, domain-free Java utilities for the Drishti family: settings and placeholders, TLS and the outbound proxy, single flight,
-  the load guard, the one .xlsx writer, and test fixtures. Written once, fixed in one place, used by Drishti, Rachana, Lake, the engines and Risk.
+  the load guard, the one .xlsx writer, and test fixtures. Written once, maintained in one place, used by Drishti, Rachana, Lake, the engines and Risk.
 status: built and tested on its own; consumers build against a released tag installed in ~/.m2
 coordinates: {groupId: com.ash.drishtiplatform.tools, package: com.ash.drishtiplatform.tools.<module>, bom: com.ash.drishtiplatform.tools:tools-bom}
 java: 21
@@ -23,8 +23,8 @@ licence: proprietary (LICENSE)
 
 **Shared, domain-free Java utilities for the Drishti family.**
 
-Code that Drishti and Drishti Lake each held a copy of, and the four ways Drishti wrote an Excel workbook, made one library: less
-code, one place to fix a bug, small modules that take only what they need. Nothing here knows a business domain or a product: a
+Code that several products need, kept in one library: less
+code, one place to fix a defect, small modules that take only what they need. Nothing here knows a business domain or a product: a
 product's property names, variable names and folders are parameters it passes. Drishti Elements (JavaScript) is not a consumer.
 
 Author: Ashutosh Sinha. Proprietary. All rights reserved (see [LICENSE](LICENSE)).
@@ -54,7 +54,7 @@ A consumer imports the BOM and names modules without versions:
 </dependencies></dependencyManagement>
 ```
 
-Each module has a guide with a tutorial that was run: see Documents below.
+Each module has a guide with a tutorial: see Documents below.
 
 ## The rules (tools-guards)
 
