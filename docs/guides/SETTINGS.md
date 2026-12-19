@@ -1,7 +1,7 @@
 <!-- Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>. All rights reserved. Drishti Tools. Proprietary: see LICENSE. -->
 # tools-settings: settings, placeholders, secrets and path anchors
 
-Package `com.ash.tools.settings`; depends on the JDK only. Four small classes that every program of the family reads its configuration
+Package `com.ash.drishtiplatform.tools.settings`; depends on the JDK only. Four small classes that every program of the family reads its configuration
 through, so that a key means the same thing everywhere.
 
 | Class | Job |
@@ -62,7 +62,7 @@ anchored.
 Save as `Ex1.java` and run `java -cp <the tools-settings classes or jar> Ex1.java` (JDK 21; the build's `tools-settings/target/classes` works).
 
 ```java
-import com.ash.tools.settings.*;
+import com.ash.drishtiplatform.tools.settings.*;
 import java.nio.file.*;
 import java.util.*;
 

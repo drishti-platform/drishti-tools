@@ -27,7 +27,7 @@ when you want another place). `tools-xlsx` also runs a million cells under a 64 
 
 ## Install order and where the artifacts go
 
-The Drishti family installs in this order: **Rachana (tag) -> Drishti Tools (tag) -> Drishti Lake (tag) -> Drishti**. A consumer builds
+The Drishti family installs in this order: **Drishti Tools (tag) -> Rachana (tag) -> Drishti Lake (tag) -> Drishti Engine (tag) -> Drishti**. A consumer builds
 against a *released* tag, never a branch:
 
 ```text
@@ -35,7 +35,7 @@ git checkout vX.Y.Z                       # the release tag
 cd java && ./mvnw clean install -DskipTests
 ```
 
-The jars land in `~/.m2/repository/com/ash/tools/` (Windows `C:\Users\<user>\.m2\repository\com\ash\tools\`). Until a tag is installed, a
+The jars land in `~/.m2/repository/com/ash/drishtiplatform/tools/` (Windows `C:\Users\<user>\.m2\repository\com\ash\drishtiplatform\tools\`). Until a tag is installed, a
 consumer can build against a working tree with a scratch repository:
 
 ```text

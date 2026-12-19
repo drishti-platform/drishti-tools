@@ -14,7 +14,7 @@ product-free. Nothing else differed.
 
 | Class | Differing lines | The difference | Resolved as |
 |---|---|---|---|
-| `TlsContexts` | 4 | logger `com.ash.drishti.tls` / `com.ash.lake.io.net.tls`; the key-check challenge text `drishti-tls-check` / `lake-tls-check`; the opt-in variable in the refusal | logger `com.ash.tools.net.tls`; challenge `tls-key-check` (signed and verified in memory only, no effect); `build(s, env, clock, allowInsecureVariable)` added, the three-argument form keeps working with the default `ALLOW_INSECURE_TLS` |
+| `TlsContexts` | 4 | logger `com.ash.drishtiplatform.framework.tls` / `com.ash.drishtiplatform.lake.io.net.tls`; the key-check challenge text `drishti-tls-check` / `lake-tls-check`; the opt-in variable in the refusal | logger `com.ash.drishtiplatform.tools.net.tls`; challenge `tls-key-check` (signed and verified in memory only, no effect); `build(s, env, clock, allowInsecureVariable)` added, the three-argument form keeps working with the default `ALLOW_INSECURE_TLS` |
 | `TlsSettings` | 9 | `ALLOW_INSECURE_ENV` = `DRISHTI_ALLOW_INSECURE_TLS` / `LAKE_ALLOW_INSECURE_TLS`, also in the form's description | the host names its variable: `settingSpecs(prefix, variable)`, `TlsContexts.build(..., variable)`, `TlsHttp.material(..., variable)`; default `ALLOW_INSECURE_TLS` |
 | `ProxySettings` | 19 | messages name `drishti.http.proxy.` / `site proxy.`; comments name Drishti's keys | `SiteProxy.configure(settings, fromEnvironment, prefix)`: the host's key in messages; default `site proxy.` (Lake's); Lake's wording |
 | `SiteProxy` | 1 | comment names `drishti.http.proxy.*` in `application.yaml` | Lake's wording |

@@ -1,7 +1,7 @@
 <!-- Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>. All rights reserved. Drishti Tools. Proprietary: see LICENSE. -->
 # tools-testkit: test fixtures
 
-Package `com.ash.tools.testkit`; JDK only, for **test** scope. Fixtures for testing code that uses [tools-net](NET.md) without a real
+Package `com.ash.drishtiplatform.tools.testkit`; JDK only, for **test** scope. Fixtures for testing code that uses [tools-net](NET.md) without a real
 network or a real certificate authority.
 
 | Class | What it gives |
@@ -13,7 +13,7 @@ network or a real certificate authority.
 ## Tutorial: a proxy that demands credentials
 
 ```java
-import com.ash.tools.testkit.FakeProxy;
+import com.ash.drishtiplatform.tools.testkit.FakeProxy;
 
 try (FakeProxy proxy = FakeProxy.start().requireAuth("user", "secret")) {
     // point the code under test at proxy.url()   (http://127.0.0.1:<port>)
@@ -28,5 +28,5 @@ A complete use, with a TLS server, is in [NET.md](NET.md), tutorial 2. In your o
 version):
 
 ```xml
-<dependency><groupId>com.ash.tools</groupId><artifactId>tools-testkit</artifactId><scope>test</scope></dependency>
+<dependency><groupId>com.ash.drishtiplatform.tools</groupId><artifactId>tools-testkit</artifactId><scope>test</scope></dependency>
 ```

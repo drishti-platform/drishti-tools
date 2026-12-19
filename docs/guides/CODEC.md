@@ -1,7 +1,7 @@
 <!-- Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>. All rights reserved. Drishti Tools. Proprietary: see LICENSE. -->
 # tools-codec: hashes and canonical JSON
 
-Package `com.ash.tools.codec`; JDK only (Jackson is the test oracle, never a dependency).
+Package `com.ash.drishtiplatform.tools.codec`; JDK only (Jackson is the test oracle, never a dependency).
 
 | Class | Job |
 |---|---|
@@ -15,7 +15,7 @@ non-finite ones as quoted text, as Jackson does.
 ## Tutorial: an identity that does not depend on map order
 
 ```java
-import com.ash.tools.codec.*;
+import com.ash.drishtiplatform.tools.codec.*;
 import java.util.*;
 
 public class CodecEx {

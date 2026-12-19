@@ -1,7 +1,7 @@
 <!-- Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>. All rights reserved. Drishti Tools. Proprietary: see LICENSE. -->
 # tools-csv: RFC 4180 reader and writer
 
-Package `com.ash.tools.csv`; JDK only (Apache Commons CSV is the test oracle, both ways).
+Package `com.ash.drishtiplatform.tools.csv`; JDK only (Apache Commons CSV is the test oracle, both ways).
 
 `CsvReader` reads one record at a time (`next()` returns `null` at the end; `CsvReader.parse(text)` returns every record): fields separated by
 the delimiter (default comma), a field in double quotes may hold the delimiter, line breaks and doubled quotes; records end at CRLF, LF or
@@ -17,7 +17,7 @@ your `Appendable`.
 ## Tutorial: write, then read back
 
 ```java
-import com.ash.tools.csv.*;
+import com.ash.drishtiplatform.tools.csv.*;
 import java.util.*;
 
 public class CsvEx {
