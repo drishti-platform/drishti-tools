@@ -7,7 +7,7 @@ The one build guide of this repository. The modules are libraries: there is no p
 
 | Need | Version | Check |
 |---|---|---|
-| JDK | 21 or later | `java -version` |
+| JDK | 25 | `java -version` |
 | Git | any | `git --version` |
 | LibreOffice (optional) | any | only for the xlsx conversion test (`-Dtools.test.soffice=true`) |
 
@@ -47,7 +47,7 @@ Never `install` from a working tree into `~/.m2`.
 
 ## IntelliJ IDEA
 
-Open the repository root as a project and link `java/pom.xml` in the Maven tool window. Set the project SDK to JDK 21 and **Settings, Build Tools, Maven, Runner, JRE: Use Project JDK**.
+Open the repository root as a project and link `java/pom.xml` in the Maven tool window. Set the project SDK to JDK 25 and **Settings, Build Tools, Maven, Runner, JRE: Use Project JDK**.
 Run configurations are in `run-configs/` at the repository root, folder **Tools** (open the repository root as the project and link `java/pom.xml` in the Maven tool window):
 
 | Configuration | Runs |
@@ -68,7 +68,7 @@ Not needed: there is no Python in this repository.
 ## VS Code
 
 **File, Open Workspace from File**, choose `drishti-tools.code-workspace` (a visible file at the repository root; no hidden folder). Install the
-recommended Extension Pack for Java. Edit the JDK path in the workspace's `java.configuration.runtimes` (Windows `C:\jdk-21`). **Terminal,
+recommended Extension Pack for Java. Edit the JDK path in the workspace's `java.configuration.runtimes` (Windows `C:\jdk-25`). **Terminal,
 Run Task** has the same five tasks as the IntelliJ configurations; tests run from the Testing view.
 
 ## Windows and company networks: `PKIX path building failed`

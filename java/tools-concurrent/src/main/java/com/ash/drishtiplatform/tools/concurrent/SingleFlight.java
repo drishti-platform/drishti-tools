@@ -24,7 +24,7 @@ import java.util.function.Function;
  * Loads each missing value once at a time per key, for a loader that blocks (a file read, a network call, a query).
  *
  * <p>Do not use {@code ConcurrentHashMap.computeIfAbsent} or Caffeine's {@code get(key, loader)} for that: they run
- * the loader inside a {@code synchronized} bin, and on Java 21 a virtual thread that blocks inside {@code synchronized}
+ * the loader inside a {@code synchronized} bin, and before Java 24 a virtual thread that blocks inside {@code synchronized}
  * pins its carrier thread (fixed in Java 24). Here the wait is on a {@link ReentrantLock}, which parks a virtual thread
  * properly, and the value is stored in the caller's own cache before the lock is released.
  *

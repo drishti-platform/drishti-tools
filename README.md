@@ -6,7 +6,7 @@ summary: >-
   the load guard, the one .xlsx writer, and test fixtures. Written once, fixed in one place, used by Drishti, Rachana, Lake, the engines and Risk.
 status: built and tested on its own; consumers build against a released tag installed in ~/.m2
 coordinates: {groupId: com.ash.drishtiplatform.tools, package: com.ash.drishtiplatform.tools.<module>, bom: com.ash.drishtiplatform.tools:tools-bom}
-java: 21
+java: 25
 modules: [tools-settings, tools-net, tools-concurrent, tools-time, tools-xlsx, tools-codec, tools-csv, tools-files, tools-testkit, tools-guards]
 depends-on: [the JDK only; tools-net uses tools-settings; tests use JUnit, AssertJ and Apache POI]
 commands: {build: "cd java && ./mvnw clean verify"}
@@ -78,13 +78,13 @@ The family installs in this order: **Drishti Tools (tag) -> Rachana (tag) -> Dri
 released tag, installed into `~/.m2/repository/com/ash/drishtiplatform/tools/` (Windows `C:\Users\<user>\.m2\repository\com\ash\drishtiplatform\tools\`), never against a branch.
 
 ```text
-cd java && ./mvnw clean verify                          # JDK 21 or later; every module, test and guard; about half a minute
+cd java && ./mvnw clean verify                          # JDK 25; every module, test and guard; about half a minute
 git checkout vX.Y.Z && cd java && ./mvnw clean install -DskipTests     # install a release (tag only)
 ```
 
 ## Build and run in the IDE
 
-JDK 21 as the project SDK. **IntelliJ IDEA**: open the repository root and link `java/pom.xml`; the run configurations are in `run-configs/` (folder **Tools**, names `Tools: <verb> <what>`: build all, test, check guards, test xlsx with LibreOffice, maintain API surface (rewrite), install release (tag only)).
+JDK 25 as the project SDK. **IntelliJ IDEA**: open the repository root and link `java/pom.xml`; the run configurations are in `run-configs/` (folder **Tools**, names `Tools: <verb> <what>`: build all, test, check guards, test xlsx with LibreOffice, maintain API surface (rewrite), install release (tag only)).
 **VS Code**: open `drishti-tools.code-workspace`; the same tasks. **PyCharm** is not needed (no Python here). The modules are libraries, so
 there is no program to run. Steps, the Windows `PKIX` fix and the scratch-repository build: [docs/BUILD_AND_IDE.md](docs/BUILD_AND_IDE.md).
 
