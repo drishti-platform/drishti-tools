@@ -59,7 +59,7 @@ anchored.
 
 ## Tutorial: settings from files, then paths
 
-Save as `Ex1.java` and run `java -cp <the tools-settings classes or jar> Ex1.java` (JDK 21; the build's `tools-settings/target/classes` works).
+Save as `Ex1.java` and run `java -cp <the tools-settings classes or jar> Ex1.java` (JDK 25; the build's `tools-settings/target/classes` works).
 
 ```java
 import com.ash.drishtiplatform.tools.settings.*;

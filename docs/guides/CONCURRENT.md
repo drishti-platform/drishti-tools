@@ -4,7 +4,7 @@
 Package `com.ash.drishtiplatform.tools.concurrent`; JDK only. One class.
 
 `SingleFlight<K>` loads a missing value **once at a time per key** for a loader that blocks (a file read, a network call, a query).
-`ConcurrentHashMap.computeIfAbsent` and Caffeine's `get(key, loader)` run the loader inside a `synchronized` bin, and on Java 21 a
+`ConcurrentHashMap.computeIfAbsent` and Caffeine's `get(key, loader)` run the loader inside a `synchronized` bin, and on older JDKs a
 virtual thread that blocks there pins its carrier thread. `SingleFlight` waits on a `ReentrantLock`, which parks a virtual thread properly,
 and the value is stored in the caller's own cache before the lock is released.
 
