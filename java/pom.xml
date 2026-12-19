@@ -43,7 +43,7 @@
   </modules>
 
   <properties>
-    <maven.compiler.release>21</maven.compiler.release>
+    <maven.compiler.release>25</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <project.build.outputTimestamp>2026-11-21T23:43:50Z</project.build.outputTimestamp>
     <tools.test.forks>2</tools.test.forks>
@@ -72,7 +72,7 @@
   <build>
     <pluginManagement>
       <plugins>
-        <plugin><artifactId>maven-compiler-plugin</artifactId><version>3.13.0</version></plugin>
+        <plugin><artifactId>maven-compiler-plugin</artifactId><version>3.14.1</version></plugin>
         <plugin><artifactId>maven-surefire-plugin</artifactId><version>3.5.2</version></plugin>
         <plugin><artifactId>maven-jar-plugin</artifactId><version>3.4.2</version></plugin>
         <plugin><artifactId>maven-resources-plugin</artifactId><version>3.3.1</version></plugin>
@@ -120,7 +120,7 @@
             <goals><goal>enforce</goal></goals>
             <configuration>
               <rules>
-                <requireJavaVersion><version>[21,)</version></requireJavaVersion>
+                <requireJavaVersion><message>needs Java 25</message><version>[25,26)</version></requireJavaVersion>
                 <bannedDependencies>
                   <!-- no product, no framework: the modules are plain Java libraries -->
                   <excludes>
