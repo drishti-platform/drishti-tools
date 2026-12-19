@@ -5,6 +5,7 @@ Entries are written per release; unreleased work is listed first.
 
 ## Unreleased
 
+- **Build plugins (i12).** maven-compiler-plugin 3.16.0.
 - **Java 25 (i12).** The build level, the enforcer rule and the compiler plugin move to Java 25 (`[25,26)`, plugin 3.14.1); Java 21 is retired.
 - `tools-codec` `Zips`: deterministic zip writing (`write`, `toBytes`: entries sorted, every timestamp fixed, same content gives the same bytes), a streaming `Writer` (duplicate and unsafe names refused), and reading (`read`, `extract`) that refuses zip-slip names (`safeName`) and stops at a byte cap. JDK only.
 - `tools-net` `HttpClients`: the one `HttpClient` builder, with the proxy (`ProxySettings`) and TLS material (`TlsHttp`) applied and a connect timeout (default 10 s); `forTarget(settings, url, urlSetting)` decides both from settings; no global state.
