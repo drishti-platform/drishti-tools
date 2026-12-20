@@ -3,7 +3,7 @@
 
 Entries are written per release; unreleased work is listed first.
 
-## Unreleased
+## 1.3.0 (2026-12-19)
 
 - **Needs Java 25.** Every module is built for Java 25 and no longer runs on Java 21. Build with a Java 25 JDK (`[25,26)`).
 - New in `tools-codec`, `Zips`: deterministic zip files (`write`, `toBytes`: entries sorted, every timestamp fixed, the same content gives the same bytes); a streaming `Writer` that refuses duplicate and
