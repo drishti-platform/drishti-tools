@@ -5,16 +5,17 @@ Entries are written per release; unreleased work is listed first.
 
 ## Unreleased
 
-- **Build plugins (i12).** maven-compiler-plugin 3.16.0.
-- **JUnit 6.1.3 (i12).** Jupiter and Platform share one number (6.1.3); no test source needed a change.
-- **Apache POI 5.4.1 to 6.0.1 (i12)**: the xlsx test oracle (`tools-xlsx` tests only); every workbook the writer makes still reads back cell-equal.
-- **Java 25 (i12).** The build level, the enforcer rule and the compiler plugin move to Java 25 (`[25,26)`, plugin 3.14.1); Java 21 is retired.
-- `tools-codec` `Zips`: deterministic zip writing (`write`, `toBytes`: entries sorted, every timestamp fixed, same content gives the same bytes), a streaming `Writer` (duplicate and unsafe names refused), and reading (`read`, `extract`) that refuses zip-slip names (`safeName`) and stops at a byte cap. JDK only.
-- `tools-net` `HttpClients`: the one `HttpClient` builder, with the proxy (`ProxySettings`) and TLS material (`TlsHttp`) applied and a connect timeout (default 10 s); `forTarget(settings, url, urlSetting)` decides both from settings; no global state.
-- `tools-files` `JvmTemp`: the `-Djava.io.tmpdir` check (`passed`), its warning, `ensureExists`, `sweep` of stale native-library copies in a folder the owner names (name pattern a parameter), and `copyNative` (atomic, removed at exit and with the `TempFolder`).
-- `tools-guards` kit: `HeaderAndLineCap.withoutHeader` takes the header mark (and the line window) as parameters; the one-argument form keeps the old mark.
-- API-surface baselines of the three modules grow (additive).
-- **IDE launchers follow the platform standard**: one `run-configs/` at the repository root, every launcher named `Tools: <verb> <what>` (IntelliJ folder `Tools`), the same names as the VS Code tasks and launches; missing launchers added; the check `LaunchersTest` (a test) keeps names, files and workspace in step.
+- **Needs Java 25.** Every module is built for Java 25 and no longer runs on Java 21. Build with a Java 25 JDK (`[25,26)`).
+- New in `tools-codec`, `Zips`: deterministic zip files (`write`, `toBytes`: entries sorted, every timestamp fixed, the same content gives the same bytes); a streaming `Writer` that refuses duplicate and
+  unsafe names; reading (`read`, `extract`) that refuses names leading out of the folder (`safeName`) and stops at a byte limit. JDK only.
+- New in `tools-net`, `HttpClients`: the one builder for `java.net.http.HttpClient`, with the proxy (`ProxySettings`) and TLS material (`TlsHttp`) applied and a connect timeout (default 10 seconds);
+  `forTarget(settings, url, urlSetting)` takes both from your settings. No global state.
+- New in `tools-files`, `JvmTemp`: checks that `java.io.tmpdir` was set and makes the folder; `sweep` removes stale copies of native libraries from a folder you name; `copyNative` copies one atomically and
+  removes it at exit.
+- `tools-guards` kit: `HeaderAndLineCap.withoutHeader` takes the header mark and the number of lines to search as parameters; the form with one argument works as before.
+- The public API only grew: nothing was removed or changed.
+- Run configurations have one home, `run-configs/` at the repository root, and the same names in IntelliJ and VS Code (`Tools: <verb> <what>`).
+- For contributors: JUnit 6.1.3, maven-compiler-plugin 3.16.0, and Apache POI 6.0.1 (it checks the xlsx writer in tests only).
 
 ## 1.2.0 (2026-12-11)
 
