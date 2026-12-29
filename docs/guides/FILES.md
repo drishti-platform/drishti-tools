@@ -1,7 +1,7 @@
 <!-- Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>. All rights reserved. Drishti Tools. Proprietary: see LICENSE. -->
-# tools-files: TempFolder
+# tools-files: TempFolder, FileReplace, JvmTemp
 
-Package `com.ash.drishtiplatform.tools.files`; JDK only. One class.
+Package `com.ash.drishtiplatform.tools.files`; JDK only.
 
 `TempFolder` is one owner's temporary folder: `<base>/<prefix><pid>` (or `<prefix><pid>-<n>` when one process holds several), made the first
 time something asks for it, marked with a small text file so a person (or `staleFolders()`) can tell it is yours, and removed when the JVM
@@ -41,3 +41,15 @@ public class FilesEx {
 ```
 
 Build and class path: [BUILD_AND_IDE.md](../BUILD_AND_IDE.md).
+
+## FileReplace
+
+`FileReplace.atomically(tmp, file)` moves a written temporary file over the previous one in one step (`ATOMIC_MOVE`). On Windows the
+replace is refused while something holds the old file open; the move is then tried again for up to five seconds (the old file is renamed
+aside where it can be). Whether a file may be written there is the caller's check.
+
+## JvmTemp
+
+The `java.io.tmpdir` check and warning at start, a sweep of stale native-library copies from a folder you name, and `copyNative`, which
+copies a native library out atomically and removes it at exit.
+

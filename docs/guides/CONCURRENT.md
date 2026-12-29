@@ -1,7 +1,7 @@
 <!-- Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>. All rights reserved. Drishti Tools. Proprietary: see LICENSE. -->
-# tools-concurrent: SingleFlight
+# tools-concurrent: SingleFlight and retry
 
-Package `com.ash.drishtiplatform.tools.concurrent`; JDK only. One class.
+Package `com.ash.drishtiplatform.tools.concurrent`; JDK only.
 
 `SingleFlight<K>` loads a missing value **once at a time per key** for a loader that blocks (a file read, a network call, a query).
 `ConcurrentHashMap.computeIfAbsent` and Caffeine's `get(key, loader)` run the loader inside a `synchronized` bin, and on older JDKs a
@@ -43,3 +43,22 @@ public class Ex {
 ```
 
 (The loader is a `Function`: it cannot throw checked exceptions, so wrap them.) See [BUILD_AND_IDE.md](../BUILD_AND_IDE.md) to build the jar.
+
+## Retry: RetryPolicy, RetryTracker, RetryBoard
+
+For a host that keeps something running from files or a network (a pack, a connector, a provider) and tries again after a failure.
+
+| Class | Job |
+|---|---|
+| `RetryPolicy` | how long to wait: exponential backoff with jitter. `defaults()`: 5 s, doubling, up to 5 min, 20 % jitter, permanent after 3; `of(prefix, lookup, area)` reads `<prefix>.*` then `<prefix>.<area>.*` (keys `enabled`, `initial`, `factor`, `max`, `jitter`, `permanent-after`); `looksPermanent(error)` |
+| `RetryTracker` | the state of one failing thing: `failed(error, permanentHint)`, `succeeded()`, `due()`, `retryNow()`, `status()` |
+| `RetryBoard` | the failing things of one area by name: `failed`, `succeeded`, `forget`, `due()`, `retryNow`, `retryAllNow`, `statuses()`; failures 1, 2, 4, 8, ... are logged, a recovery always; a `Listener` gets every event |
+
+Nothing here schedules: the host asks `due()` on its own timer.
+
+```java
+RetryBoard board = new RetryBoard("connectors", RetryPolicy.defaults());
+board.failed("quotes", "connection refused", false);    // plans the next try
+for (String key : board.due()) { /* try again, then board.succeeded(key) or board.failed(key, message, false) */ }
+```
+

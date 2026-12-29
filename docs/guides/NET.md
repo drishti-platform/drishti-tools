@@ -13,6 +13,7 @@ the same trust, identity and proxy keys and fails with the same clear message.
 | `ProxySettings` | the `proxy.*` keys and where the effective proxy comes from; `apply(HttpClient.Builder)`, `send`, `describe`, `note` |
 | `SiteProxy` | the site-wide default a program hands over once at start; connectors inherit it |
 | `NoProxy` | the bypass list: names, suffixes, addresses, CIDR blocks, `*` |
+| `HttpClients` | one builder for `java.net.http.HttpClient` with the proxy and TLS material applied and a connect timeout (10 seconds by default): `builder(proxy, tls[, timeout])`, `forTarget(settings, url, urlSetting)` |
 | `TlsException`, `ProxyException` | refusals naming the setting or file and the reason |
 
 ## TLS keys
