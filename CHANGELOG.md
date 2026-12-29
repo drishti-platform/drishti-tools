@@ -3,7 +3,7 @@
 
 Entries are written per release; unreleased work is listed first.
 
-## Unreleased
+## 1.3.1 (unreleased)
 
 - Documentation checked against the code: the retry classes, `FileReplace`, `JvmTemp` and `HttpClients` are in the guides.
 
