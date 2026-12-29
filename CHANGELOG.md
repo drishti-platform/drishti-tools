@@ -3,6 +3,10 @@
 
 Entries are written per release; unreleased work is listed first.
 
+## Unreleased
+
+- Documentation checked against the code: the retry classes, `FileReplace`, `JvmTemp` and `HttpClients` are in the guides.
+
 ## 1.3.0 (2026-12-19)
 
 - **Needs Java 25.** Every module is built for Java 25 and no longer runs on Java 21. Build with a Java 25 JDK (`[25,26)`).

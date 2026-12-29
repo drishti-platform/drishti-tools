@@ -34,13 +34,13 @@ Author: Ashutosh Sinha. Proprietary. All rights reserved (see [LICENSE](LICENSE)
 | Module | Package | What it does | Depends on |
 |---|---|---|---|
 | `tools-settings` | `com.ash.drishtiplatform.tools.settings` | `Placeholders` (`${key}`, `${key:default}`), `SettingsFile` (the ini files named by a system property the program chooses), `SettingSpec`, `Secrets` (`${ENV}` and `-file` twins), `PathAnchors` (absolute, `${root}/rest`, never the working folder), `SettingException` | JDK |
-| `tools-net` | `com.ash.drishtiplatform.tools.net` | TLS for the JDK's HTTP client (PEM, PKCS12, JKS, the JVM's authorities; mutual TLS; expiry warnings): `TlsSettings`, `TlsContexts`, `TlsMaterial`, `TlsHttp`; the outbound proxy: `ProxySettings`, `NoProxy`, `SiteProxy`; `HttpClients` (one builder: proxy, TLS, connect timeout; no global state, 1.2.0) | JDK, `tools-settings` |
-| `tools-concurrent` | `com.ash.drishtiplatform.tools.concurrent` | `SingleFlight`: one load per key at a time | JDK |
+| `tools-net` | `com.ash.drishtiplatform.tools.net` | TLS for the JDK's HTTP client (PEM, PKCS12, JKS, the JVM's authorities; mutual TLS; expiry warnings): `TlsSettings`, `TlsContexts`, `TlsMaterial`, `TlsHttp`; the outbound proxy: `ProxySettings`, `NoProxy`, `SiteProxy`; `HttpClients` (one builder: proxy, TLS, connect timeout; no global state) | JDK, `tools-settings` |
+| `tools-concurrent` | `com.ash.drishtiplatform.tools.concurrent` | `SingleFlight`: one load per key at a time; `RetryPolicy`, `RetryTracker`, `RetryBoard`: retry with backoff, jitter and rate-limited logging | JDK |
 | `tools-time` | `com.ash.drishtiplatform.tools.time` | `LoadGuard`: no business date in the future, retention from the load's newest date, no mass drop by accident | JDK |
 | `tools-xlsx` | `com.ash.drishtiplatform.tools.xlsx` | the one .xlsx writer: `Workbook`, `Sheet` (streaming, constant memory), `Styles`, `PrintSetup`, `ChartSpec` (native charts), `Formulas` (the function set Excel, LibreOffice and Google Sheets share), `WorkbookTemplate` (fill a finished workbook), `Cells` | JDK (Apache POI is its test oracle only) |
-| `tools-codec` | `com.ash.drishtiplatform.tools.codec` | `Hashes` (digests as lower-case hex, text as UTF-8, files as streams, no checked exception), `CanonicalJson` (plain data as JSON text with every map in key order: the same bytes as Jackson's `ORDER_MAP_ENTRIES_BY_KEYS`), `Zips` (unreleased: zips written the same way every time, sorted entries and fixed timestamps, streaming writer; read and extract refuse zip-slip names and cap the bytes) | JDK (Jackson is its test oracle only) |
+| `tools-codec` | `com.ash.drishtiplatform.tools.codec` | `Hashes` (digests as lower-case hex, text as UTF-8, files as streams, no checked exception), `CanonicalJson` (plain data as JSON text with every map in key order: the same bytes as Jackson's `ORDER_MAP_ENTRIES_BY_KEYS`), `Zips` (zips written the same way every time, sorted entries and fixed timestamps, streaming writer; read and extract refuse zip-slip names and cap the bytes) | JDK (Jackson is its test oracle only) |
 | `tools-csv` | `com.ash.drishtiplatform.tools.csv` | RFC 4180: `CsvReader` (streaming; quotes, doubled quotes, line breaks in quotes, a byte-order mark dropped), `CsvWriter` (quotes only where needed, CRLF, optional byte-order mark and formula guard) | JDK (Apache Commons CSV is its test oracle only) |
-| `tools-files` | `com.ash.drishtiplatform.tools.files` | `TempFolder`: one owner's temporary folder under a base it names, marked, removed on a clean stop; stale folders listed, never removed; `JvmTemp` (unreleased: the `java.io.tmpdir` flag check and warning, stale native-library copies swept, a native library copied out with guaranteed clean-up) | JDK |
+| `tools-files` | `com.ash.drishtiplatform.tools.files` | `TempFolder`: one owner's temporary folder under a base it names, marked, removed on a clean stop; stale folders listed, never removed; `FileReplace`: atomic replace of a written file, with a bounded retry on Windows; `JvmTemp` (the `java.io.tmpdir` flag check and warning, stale native-library copies swept, a native library copied out with guaranteed clean-up) | JDK |
 | `tools-testkit` | `com.ash.drishtiplatform.tools.testkit` | `FakeProxy` (a local forward proxy), `TlsFixture` and `TestPki` (a throw-away PKI) | JDK |
 | `tools-bom` | | one version for every module | |
 | `tools-guards` | | the repository's rules, as tests (below); not published | |
@@ -69,7 +69,7 @@ Each module has a guide with a tutorial that was run: see Documents below.
 | `AutomaticModuleNameTest` | every module's jar carries its fixed automatic module name |
 | `ExemptionsOnlyShrinkTest` | the guards' exemptions (none today) only shrink |
 
-A new module needs two consumers or the owner's word, is domain-free, and takes the standard library first, a thin wrapper second,
+A new module needs two consumers or the maintainer's word, is domain-free, and takes the standard library first, a thin wrapper second,
 its own code last and then with an oracle test.
 
 ## Install and build
@@ -95,12 +95,12 @@ there is no program to run. Steps, the Windows `PKIX` fix and the scratch-reposi
 | [docs/BUILD_AND_IDE.md](docs/BUILD_AND_IDE.md) | prepare, build, install from a tag, IntelliJ, VS Code, Windows, the guards |
 | [docs/guides/SETTINGS.md](docs/guides/SETTINGS.md) | `tools-settings`: placeholders, settings files, secrets, path anchors (with a tutorial) |
 | [docs/guides/NET.md](docs/guides/NET.md) | `tools-net`: TLS and the outbound proxy (two tutorials) |
-| [docs/guides/CONCURRENT.md](docs/guides/CONCURRENT.md) | `tools-concurrent`: `SingleFlight` |
+| [docs/guides/CONCURRENT.md](docs/guides/CONCURRENT.md) | `tools-concurrent`: `SingleFlight` and the retry classes |
 | [docs/guides/TIME.md](docs/guides/TIME.md) | `tools-time`: `LoadGuard` |
 | [docs/guides/XLSX.md](docs/guides/XLSX.md) | `tools-xlsx`: the one workbook writer |
 | [docs/guides/CODEC.md](docs/guides/CODEC.md) | `tools-codec`: `Hashes`, `CanonicalJson` |
 | [docs/guides/CSV.md](docs/guides/CSV.md) | `tools-csv`: RFC 4180 reader and writer |
-| [docs/guides/FILES.md](docs/guides/FILES.md) | `tools-files`: `TempFolder` |
+| [docs/guides/FILES.md](docs/guides/FILES.md) | `tools-files`: `TempFolder`, `FileReplace` |
 | [docs/guides/TESTKIT.md](docs/guides/TESTKIT.md) | `tools-testkit`: `FakeProxy`, `TestPki`, `TlsFixture` |
 | [docs/ORIGINS.md](docs/ORIGINS.md) | design and origin: where each class came from, every difference between the copies and how it was resolved |
 | [CHANGELOG.md](CHANGELOG.md) | release notes |
