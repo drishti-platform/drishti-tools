@@ -11,7 +11,7 @@ modules: [tools-settings, tools-net, tools-concurrent, tools-time, tools-xlsx, t
 depends-on: [the JDK only; tools-net uses tools-settings; tests use JUnit, AssertJ and Apache POI]
 commands: {build: "cd java && ./mvnw clean verify"}
 consumers: [Drishti Rachana, Drishti Lake, Drishti API, Drishti AI, Drishti Risk, Drishti]
-docs: [docs/BUILD_AND_IDE.md, docs/guides/, docs/ORIGINS.md]
+docs: [docs/BUILD_AND_IDE.md, docs/guides/]
 licence: proprietary (LICENSE)
 ---
 
@@ -102,5 +102,4 @@ there is no program to run. Steps, the Windows `PKIX` fix and the scratch-reposi
 | [docs/guides/CSV.md](docs/guides/CSV.md) | `tools-csv`: RFC 4180 reader and writer |
 | [docs/guides/FILES.md](docs/guides/FILES.md) | `tools-files`: `TempFolder` |
 | [docs/guides/TESTKIT.md](docs/guides/TESTKIT.md) | `tools-testkit`: `FakeProxy`, `TestPki`, `TlsFixture` |
-| [docs/ORIGINS.md](docs/ORIGINS.md) | design and origin: where each class came from, every difference between the copies and how it was resolved |
 | [CHANGELOG.md](CHANGELOG.md) | release notes |
